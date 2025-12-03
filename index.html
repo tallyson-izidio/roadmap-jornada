@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmap Comitê de Ética RN Júnior 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 40px 20px;
+        }
+        
+        .roadmap-container {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            max-width: 1600px;
+            margin: 0 auto;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        
+        .roadmap-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .roadmap {
+            display: grid;
+            grid-template-columns: 100px 180px repeat(6, 1fr);
+            gap: 0;
+            min-width: 1400px;
+        }
+        
+        /* Headers */
+        .header {
+            font-weight: 700;
+            color: #2c3e50;
+            padding: 15px 10px;
+            text-align: center;
+            border-bottom: 2px solid #e0e0e0;
+            background: #f8f9fa;
+        }
+        
+        .header-stage { grid-column: 1; }
+        .header-owner { grid-column: 2; }
+        .header-jan { grid-column: 3; }
+        .header-fev { grid-column: 4; }
+        .header-mar { grid-column: 5; }
+        .header-abr { grid-column: 6; }
+        .header-mai { grid-column: 7; }
+        .header-jun { grid-column: 8; }
+        
+        /* Stage labels */
+        .stage-label {
+            background: #9e9e9e;
+            color: white;
+            padding: 20px 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 11px;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 2px solid white;
+        }
+        
+        /* Owner boxes */
+        .owner-box {
+            padding: 15px 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 13px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 2px solid white;
+            border-bottom: 2px solid white;
+        }
+        
+        .owner-educacao { background: #4CAF50; }
+        .owner-diversidade { background: #2196F3; }
+        .owner-comunicacao { background: #00BCD4; }
+        .owner-compliance { background: #FF9800; }
+        .owner-presidencia { background: #9C27B0; }
+        
+        /* Timeline cells */
+        .timeline-cell {
+            border-right: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+            position: relative;
+            min-height: 130px;
+        }
+        
+        /* Activity bars */
+        .activity {
+            position: absolute;
+            height: 34px;
+            border-radius: 4px;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            font-size: 10.5px;
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+            line-height: 1.2;
+        }
+        
+        .activity:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        /* Activity colors */
+        .activity-educacao { background: #4CAF50; }
+        .activity-diversidade { background: #2196F3; }
+        .activity-comunicacao { background: #00BCD4; }
+        .activity-compliance { background: #FF9800; }
+        .activity-presidencia { background: #9C27B0; }
+        
+        /* Activity positioning */
+        .pos-top { top: 8px; }
+        .pos-middle { top: 50px; }
+        .pos-bottom { top: 92px; }
+        
+        /* Span columns */
+        .span-1 { width: calc(100% - 8px); left: 4px; }
+        .span-2 { width: calc(200% - 8px); left: 4px; }
+        .span-3 { width: calc(300% - 8px); left: 4px; }
+        .span-4 { width: calc(400% - 8px); left: 4px; }
+        .span-5 { width: calc(500% - 8px); left: 4px; }
+        .span-6 { width: calc(600% - 8px); left: 4px; }
+        
+        /* Status indicators */
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            position: absolute;
+            right: 8px;
+            background: white;
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+        
+        /* Legend */
+        .legend {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .legend-title {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .legend-items {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legend-color {
+            width: 30px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .legend-text {
+            font-size: 13px;
+            color: #555;
+        }
+        
+        /* Responsive */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .roadmap-container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="roadmap-container">
+        <h1 class="roadmap-title">Roadmap Comitê de Ética RN Júnior | 1º Semestre 2026</h1>
+        
+        <div class="roadmap">
+            <!-- Headers -->
+            <div class="header header-stage">STAGE</div>
+            <div class="header header-owner">COORDENADORIA</div>
+            <div class="header header-jan">JAN 2026</div>
+            <div class="header header-fev">FEV 2026</div>
+            <div class="header header-mar">MAR 2026</div>
+            <div class="header header-abr">ABR 2026</div>
+            <div class="header header-mai">MAI 2026</div>
+            <div class="header header-jun">JUN 2026</div>
+            
+            <!-- ESTRUTURAÇÃO -->
+            <div class="stage-label" style="grid-row: 2 / 3;">Estruturação</div>
+            <div class="owner-box owner-presidencia" style="grid-row: 2 / 3; grid-column: 2;">Presidência do Conselho</div>
+            
+            <div class="timeline-cell" style="grid-row: 2; grid-column: 3;">
+                <div class="activity activity-presidencia span-1 pos-top">Identificação de membros<div class="status-dot"></div></div>
+            </div>
+            <div class="timeline-cell" style="grid-row: 2; grid-column: 4;">
+                <div class="activity activity-presidencia span-2 pos-top">Planejamento Estratégico + Capacitação<div class="status-dot"></div></div>
+            </div>
+            <div class="timeline-cell" style="grid-row: 2; grid-column: 5;"></div>
+            <div class="timeline-cell" style="grid-row: 2; grid-column: 6;"></div>
+            <div class="timeline-cell" style="grid-row: 2; grid-column: 7;"></div>
+            <div class="timeline-cell" style="grid-row: 2; grid-column: 8;"></div>
+            
+            <!-- EDUCAÇÃO E PREVENÇÃO -->
+            <div class="stage-label" style="grid-row: 3 / 4;">Educação</div>
+            <div class="owner-box owner-educacao" style="grid-row: 3 / 4; grid-column: 2;">Educação e Prevenção</div>
+            
+            <div class="timeline-cell" style="grid-row: 3; grid-column: 3;"></div>
+            <div class="timeline-cell" style="grid-row: 3; grid-column: 4;">
+                <div class="activity activity-educacao span-1 pos-top">Pílula #1: Código de Ética<div class="status-dot"></div></div>
+                <div class="activity activity-educacao span-4 pos-middle">Comitê Visita: 3 Rodadas (Cultura → Diversidade → Conflitos)<div class="status-dot"></div></div>
+            </div>
+            <div class="timeline-cell" style="grid-row: 3; grid-column: 5;">
+                <div class="activity activity-educacao span-1 pos-top">Pílula #2: Processos Eleitorais<div class="status-dot"></div></div>
+                <div class="activity activity-educacao span-1 pos-bottom">Treinamento: Processos Seletivos<div class="status-dot"></div></div>
+            </div>
+            <div class="timeline-cell" style="grid-row: 3; grid-column: 6;">
+                <div class="activity activity-educacao span-1 pos-top">Pílula #3: Transparência<div class="status-dot"></div></div>
+                <div class="activity activity-educacao span-1 pos-bottom">Treinamento: Relações Comerciais<div class="status-dot"></div></div>
+            </div>
+            <div class="timeline-cell" style="grid-row: 3; grid-column: 7;">
+                <div class="activity activity-educacao span-1 pos-top">Pílula #4: Liderança Ética<div class="status-dot"></div></div>
+            </div>
+            <div class="timeline-cell" style="grid-row: 3; grid-column: 8;">
+                <div class="activity activity-educacao span-1 pos-top">Pílula #5: Diferencial Competitivo<div class="status-dot"></div></div>
+            </div>
+            
+            <!-- DIVERSIDADE E INCLUSÃO -->
+            <div class="stage-label" style="grid-row: 4 / 5;">D&I</div>
+            <div class="owner-box owner-diversidade" style="grid-row: 4 / 5; grid-column: 2;">Diversidade e Inclusão</div>
+            
+            <div class="timeline-cell" style="grid-row: 4; grid-column: 3;"></div>
+            <div class="timeline-cell" style="grid-row: 4; grid-column: 4;">
+                <div class="activity activity-diversidade span-2 pos-top">Diagnóstico de D&I integrado<div class="status-dot"></div></div>
+                <div class="activity activity-diversidade span-1 pos-bottom">Ética em Pauta #1<div class="status-dot"></div></div>
+            </div>
+            <div class="timeline-cell" style="grid-row: 4; grid-column: 5;">
+                <div class="activity activity-diversidade span-1 pos-top">Workshop: Vieses Inconscientes<div class="status-dot"></div></div>
+                <div class="activity activity-diversidade span-1 pos-bottom">Ética em Pauta #2<div class="status-dot"></div></div>
+            </div>
+            <div class="timeline-cell" style="grid-row: 4; grid-column: 6;">
+                <div class="activity activity-diversidade span-2 pos-top">Cartilha de Boas Práticas em D&I<div class="status-dot"></div></div>
+                <div class="activity activity-diversidade span-1 pos-bottom">Ética em Pauta #3<div class="status-dot"></div></div>
+            </div>
+            <div class="timeline-cell" style="grid-row: 4; grid-column: 7;">
+                <div class="activity activity-diversidade span-1 pos-top">Workshop: Saúde Mental<div class="status-dot"></div></div>
+                <div class="activity activity-diversidade span-1 pos-bottom">Ética em Pauta #4<div class="status-dot"></div></div>
+            </div>
+            <div class="timeline-cell" style="grid-row: 4; grid-column: 8;">
+                <div class="activity activity-diversidade span-1 pos-bottom">Ética em Pauta #5<div class="status-dot"></div></div>
+            </div>
+            
+            <!-- COMUNICAÇÃO E CULTURA -->
+            <div class="stage-label" style="grid-row: 5 / 6;">Comunicação</div>
+            <div class="owner-box owner-comunicacao" style="grid-row: 5 / 6; grid-column: 2;">Comunicação e Cultura</div>
+            
+            <div class="timeline-cell" style="grid-row: 5; grid-column: 3;"></div>
+            <div class="timeline-cell" style="grid-row: 5; grid-column: 4;">
+                <div class="activity activity-comunicacao span-5 pos-top">Campanha "Ética é Atitude" (contínua)<div class="status-dot"></div></div>
+                <div class="activity activity-comunicacao span-3 pos-middle">Conteúdos educativos (posts, stories, reels)<div class="status-dot"></div></div>
+            </div>
+            <div class="timeline-cell" style="grid-row: 5; grid-column: 5;"></div>
+            <div class="timeline-cell" style="grid-row: 5; grid-column: 6;">
+                <div class="activity activity-comunicacao span-3 pos-bottom">Edital + Avaliação Prêmio Ética em Ação<div class="status-dot"></div></div>
+            </div>
+            <div class="timeline-cell" style="grid-row: 5; grid-column: 7;"></div>
+            <div class="timeline-cell" style="grid-row: 5; grid-column: 8;">
+                <div class="activity activity-comunicacao span-1 pos-middle">Cerimônia de Premiação<div class="status-dot"></div></div>
+            </div>
+            
+            <!-- COMPLIANCE E TRATATIVAS -->
+            <div class="stage-label" style="grid-row: 6 / 7;">Compliance</div>
+            <div class="owner-box owner-compliance" style="grid-row: 6 / 7; grid-column: 2;">Compliance e Tratativas</div>
+            
+            <div class="timeline-cell" style="grid-row: 6; grid-column: 3;"></div>
+            <div class="timeline-cell" style="grid-row: 6; grid-column: 4;">
+                <div class="activity activity-compliance span-2 pos-top">Mapeamento de riscos éticos<div class="status-dot"></div></div>
+                <div class="activity activity-compliance span-5 pos-bottom">Apoio à Ouvidoria (contínuo)<div class="status-dot"></div></div>
+            </div>
+            <div class="timeline-cell" style="grid-row: 6; grid-column: 5;">
+                <div class="activity activity-compliance span-1 pos-middle">Auditoria #1<div class="status-dot"></div></div>
+            </div>
+            <div class="timeline-cell" style="grid-row: 6; grid-column: 6;">
+                <div class="activity activity-compliance span-2 pos-top">Protocolo de Tratativas<div class="status-dot"></div></div>
+            </div>
+            <div class="timeline-cell" style="grid-row: 6; grid-column: 7;">
+                <div class="activity activity-compliance span-1 pos-middle">Auditoria #2<div class="status-dot"></div></div>
+            </div>
+            <div class="timeline-cell" style="grid-row: 6; grid-column: 8;"></div>
+            
+            <!-- DOCUMENTAÇÃO E TRANSIÇÃO -->
+            <div class="stage-label" style="grid-row: 7 / 8;">Transição</div>
+            <div class="owner-box owner-presidencia" style="grid-row: 7 / 8; grid-column: 2;">Presidência do Conselho</div>
+            
+            <div class="timeline-cell" style="grid-row: 7; grid-column: 3;"></div>
+            <div class="timeline-cell" style="grid-row: 7; grid-column: 4;"></div>
+            <div class="timeline-cell" style="grid-row: 7; grid-column: 5;"></div>
+            <div class="timeline-cell" style="grid-row: 7; grid-column: 6;">
+                <div class="activity activity-presidencia span-3 pos-top">Playbook do Comitê 2027<div class="status-dot"></div></div>
+            </div>
+            <div class="timeline-cell" style="grid-row: 7; grid-column: 7;"></div>
+            <div class="timeline-cell" style="grid-row: 7; grid-column: 8;">
+                <div class="activity activity-presidencia span-1 pos-bottom">Relatório de Impacto<div class="status-dot"></div></div>
+            </div>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-title">Legenda das Coordenadorias</div>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #9C27B0;"></div>
+                    <div class="legend-text">Presidência do Conselho</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #4CAF50;"></div>
+                    <div class="legend-text">Educação e Prevenção</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #2196F3;"></div>
+                    <div class="legend-text">Diversidade e Inclusão</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #00BCD4;"></div>
+                    <div class="legend-text">Comunicação e Cultura</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #FF9800;"></div>
+                    <div class="legend-text">Compliance e Tratativas</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Adiciona tooltips nas atividades
+        document.querySelectorAll('.activity').forEach(activity => {
+            activity.title = activity.textContent.replace(/\s*<div.*<\/div>/, '');
+        });
+    </script>
+</body>
+</html>
